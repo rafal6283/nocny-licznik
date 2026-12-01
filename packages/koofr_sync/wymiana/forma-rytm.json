@@ -1,0 +1,14 @@
+{
+ "format": "wymiana-zdarzen",
+ "version": 1,
+ "source": "forma-rytm",
+ "exported_at": 1763600000000,
+ "windows": [],
+ "events": [
+  {
+   "type": "af",
+   "start": 1763572800000,
+   "note": "Bardzo nieregularny rytm serca od około minuty"
+  }
+ ]
+}

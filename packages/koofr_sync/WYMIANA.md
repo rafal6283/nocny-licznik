@@ -10,15 +10,16 @@ a przykłady każdego pliku w `wymiana/*.json` (też jako stałe `wymianaPrzykla
 | Plik | Format | Nadawca | Czytają | Treść |
 |---|---|---|---|---|
 | `rytm-snu` | wymiana-zdarzen v1, source `rytm-snu` (dawniej `nocny-licznik`) | Rytm Snu | Kreska, Dziennik talerza, Doba | noce z nasłuchem (`windows`) i zdarzenia `fart`; tylko gdy dodatek FF jest włączony |
-| `rytm-snu-rytm` | wymiana-zdarzen v1, source `rytm-snu-rytm` | Rytm Snu | Doba, Kreska | czas z tętnem z opaski, zdarzenia `af` (nieregularny rytm) |
-| `czynniki-sen` | czynniki-dnia v1, source `rytm-snu` | Rytm Snu | Polar EKG, Forma, Doba | `sleep_min, score, awakenings, apnea_idx, snore_min, hr_avg, bed_h, cpap_ahi, cpap_min` (CPAP tylko w nocach z aparatem) |
+| `rytm-snu-rytm` | wymiana-zdarzen v1, source `rytm-snu-rytm` | Rytm Snu | Doba, Kreska, Polar EKG (przypomnienie „zrób EKG”) | czas z tętnem z opaski, zdarzenia `af` (nieregularny rytm) |
+| `czynniki-sen` | czynniki-dnia v1, source `rytm-snu` | Rytm Snu | Polar EKG, Forma, Doba, Kreska | `sleep_min, score, awakenings, apnea_idx, snore_min, hr_avg, bed_h, cpap_ahi, cpap_min` (CPAP tylko w nocach z aparatem) |
 | `polar-ekg` | wymiana-zdarzen v1, source `polar-ekg` | Polar EKG | Kreska, Doba, Rytm Snu | okna zapisu EKG, zdarzenia `af` |
 | `polar-noce` | noc-polar v1 | Polar EKG | Rytm Snu | zapisy nocne minuta po minucie, kolumny `t, hr, rmssd, act, s, v, af` |
 | `czynniki-polar` | czynniki-dnia v1, source `polar-ekg` | Polar EKG | Doba, Forma | `hrv, af_min, af_n` |
-| `czynniki-posilki` | czynniki-dnia v1, source `dziennik-talerza` | Dziennik talerza | Polar EKG, Forma, Doba, Rytm Snu | `meals, kcal, big_meal_kcal, last_meal_h, eve_kcal, alcohol, alcohol_last_h, coffee, coffee_last_h` (pory jako godzina z ułamkiem) |
+| `czynniki-posilki` | czynniki-dnia v1, source `dziennik-talerza` | Dziennik talerza | Polar EKG, Forma, Doba, Rytm Snu, Kreska | `meals, kcal, big_meal_kcal, last_meal_h, eve_kcal, alcohol, alcohol_last_h, coffee, coffee_last_h` (pory jako godzina z ułamkiem) |
 | `czynniki-leki` | czynniki-dnia v1, source `teczka` | Teczka | Polar EKG, Doba | `doses, taken, missed` (bez nazw leków) |
 | `czynniki-portfel` | czynniki-dnia v1, source `portfel` | Portfel | Doba | `value` |
-| `czynniki-forma` | czynniki-dnia v1, source `forma` | Forma | Doba, Rytm Snu, Polar EKG | `train_min, train_kcal, rpe_max, end_h, other_min` |
+| `czynniki-forma` | czynniki-dnia v1, source `forma` | Forma | Doba, Rytm Snu, Polar EKG, Kreska | `train_min, train_kcal, rpe_max, end_h, other_min` |
+| `forma-rytm` | wymiana-zdarzen v1, source `forma-rytm` | Forma | Polar EKG | zdarzenia `af` = ostrzeżenia o rytmie w treningu (`note` – powód) |
 | `czynniki-ruch` | czynniki-dnia v1, source `doba` | Doba | Polar EKG | `steps, sport_min, walk_min, work_min, travel_min` |
 | `kreska-<licznik>` | wymiana-zdarzen v1, source `kreska`, `counter` | Kreska | Dziennik talerza, Doba | kliknięcia `tap`, `day_totals` |
 | `kreska-z-<zdarzenie>` | wymiana-zdarzen v1, source `kreska`, `kind: tracker` | Kreska | Polar EKG, Doba | odcinki `session` bez pauz, `day_totals` |
