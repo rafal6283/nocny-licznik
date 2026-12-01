@@ -146,6 +146,9 @@ class Settings extends ChangeNotifier {
   /// Zapis każdej nocy do Health Connect (Android).
   bool get healthConnect => _b('healthConnect', false);
   set healthConnect(bool v) => _set('healthConnect', v);
+  /// Karta „Zapisuj noce w Health Connect” na ekranie głównym została zamknięta.
+  bool get hcPromptDone => _b('hcPromptDone', false);
+  set hcPromptDone(bool v) => _set('hcPromptDone', v);
   /// Tętno, HRV, oddech i tętno spoczynkowe nocy do Health Connect.
   bool get healthVitals => _b('healthVitals', false);
   set healthVitals(bool v) => _set('healthVitals', v);

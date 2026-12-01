@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../core/bus.dart';
 import '../core/db.dart';
 import '../core/fmt.dart';
+import '../core/health_sync.dart';
 import '../core/models.dart';
 import '../core/settings.dart';
 import '../core/stats_util.dart';
@@ -38,6 +39,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final s = Settings.instance;
   bool battOpt = false;
+  bool hcOffer = false;
   List<Night> recent = [];
   double? lux;
   bool measuring = false;
@@ -69,6 +71,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!Platform.isAndroid) return;
     final b = await BakometrNative.batteryOptimized() ?? false;
     if (mounted && b != battOpt) setState(() => battOpt = b);
+    if (!s.healthConnect && !s.hcPromptDone && Platform.isAndroid) {
+      final st = await BakometrNative.healthConnectStatus();
+      if (mounted && st != 'unavailable' && !hcOffer) setState(() => hcOffer = true);
+    }
   }
 
   void _refresh() => setState(() {});
@@ -158,6 +164,24 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _enableHc() async {
+    final msg = ScaffoldMessenger.of(context);
+    final status = await BakometrNative.healthConnectStatus();
+    final ok = await BakometrNative.healthConnectRequestPermission();
+    if (!ok) {
+      msg.showSnackBar(SnackBar(
+          content: Text(status == 'update'
+              ? 'Zainstaluj lub zaktualizuj Health Connect ze Sklepu Play i spróbuj ponownie'
+              : 'Bez zgody na zapis snu nie da się tego włączyć – możesz to zrobić później w Ustawieniach')));
+      return;
+    }
+    s.healthConnect = true;
+    s.hcPromptDone = true;
+    if (mounted) setState(() => hcOffer = false);
+    final n = await HealthSync.pushAll();
+    msg.showSnackBar(SnackBar(content: Text(n < 0 ? 'Nie udało się zapisać nocy' : 'Health Connect włączone – zapisano nocy: $n')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final alarm = nextOccurrence(s.alarmHour, s.alarmMinute);
@@ -185,6 +209,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: Text('⚠️ Ostatnia noc została przerwana: ${recent.first.interruptReason}',
                     style: const TextStyle(color: Colors.white, fontSize: 13)),
               ),
+            ),
+          ),
+        if (hcOffer)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: C.surface2, borderRadius: BorderRadius.circular(16)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('💤 Zapisuj noce w Health Connect',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                const SizedBox(height: 4),
+                const Text(
+                  'Doba, Forma i inne aplikacje zobaczą wtedy Twój sen (początek, koniec, fazy) zamiast zgadywać go z telefonu.',
+                  style: TextStyle(color: C.muted, fontSize: 13),
+                ),
+                Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  TextButton(
+                    onPressed: () => setState(() {
+                      s.hcPromptDone = true;
+                      hcOffer = false;
+                    }),
+                    child: const Text('Nie teraz'),
+                  ),
+                  FilledButton(onPressed: _enableHc, child: const Text('Włącz')),
+                ]),
+              ]),
             ),
           ),
         if (battOpt)
