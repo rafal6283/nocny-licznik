@@ -77,7 +77,7 @@ final List<PlikWymiany> kontraktWymiany = [
   PlikWymiany._('czynniki-forma', RegExp(r'^czynniki-forma$'), 'czynniki-dnia', 1, const ['forma'], 'forma',
       const ['doba', 'rytm-snu', 'polar-ekg', 'kreska'], const {}, 'Treningi: minuty, kalorie, wysiłek, godzina końca.', 'czynniki-forma'),
   PlikWymiany._('forma-rytm', RegExp(r'^forma-rytm$'), 'wymiana-zdarzen', 1, const ['forma-rytm'], 'forma',
-      const ['polar-ekg'], const {'af'}, 'Ostrzeżenia o rytmie serca w treningu (nieregularne RR / tętno ponad maksimum).',
+      const ['polar-ekg', 'doba'], const {'af'}, 'Ostrzeżenia o rytmie serca w treningu (nieregularne RR / tętno ponad maksimum).',
       'forma-rytm'),
   PlikWymiany._('czynniki-ruch', RegExp(r'^czynniki-ruch$'), 'czynniki-dnia', 1, const ['doba'], 'doba',
       const ['polar-ekg'], const {}, 'Kroki, sport, chód, praca, podróże.', 'czynniki-ruch'),
